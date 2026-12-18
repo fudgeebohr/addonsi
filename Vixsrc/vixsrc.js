@@ -4,7 +4,7 @@
 // SETTINGS ------------------------------------------------------------
 var VX_TMDB_KEY = "d038712ef5ae63acc2715c19927901d1";   // free key from themoviedb.org/settings/api
 var VX_BASE = "https://vixsrc.to";
-var VX_LANG = "it";                              // language flag the site's API expects ("it" or "en")
+var VX_LANG = "en";                              // language flag the site's API expects ("it" or "en")
 var VX_SUB_LAYOUT = "list";                      // "list" = [{label,url,headers}] (MiruShin) | "string" = one English link (classic Sora)
 // ---------------------------------------------------------------------
 var VX_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36";
