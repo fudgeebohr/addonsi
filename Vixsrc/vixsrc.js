@@ -2,7 +2,7 @@
 // Ported from a CloudStream/Nuvio-style provider to the Sora module format (MiruShin / Sora / Shirox).
 //
 // SETTINGS ------------------------------------------------------------
-var VX_TMDB_KEY = "PUT_YOUR_TMDB_API_KEY_HERE";   // free key from themoviedb.org/settings/api
+var VX_TMDB_KEY = "d038712ef5ae63acc2715c19927901d1";   // free key from themoviedb.org/settings/api
 var VX_BASE = "https://vixsrc.to";
 var VX_LANG = "it";                              // language flag the site's API expects ("it" or "en")
 var VX_SUB_LAYOUT = "list";                      // "list" = [{label,url,headers}] (MiruShin) | "string" = one English link (classic Sora)
