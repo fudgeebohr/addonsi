@@ -1,0 +1,19 @@
+{
+    "sourceName": "VidFast",
+    "iconUrl": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/assets/sad_banana_cat.ico",
+    "author": {
+        "name": "fudgeebohr",
+        "icon": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/assets/sad_banana_cat.ico"
+    },
+    "version": "1.1.0",
+    "language": "English",
+    "streamType": "HLS",
+    "quality": "1080p",
+    "baseUrl": "https://vidfast.vc/",
+    "searchBaseUrl": "https://vidfast.vc/search?q=%s",
+    "scriptUrl": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/Vidfast/vidfast.js",
+    "asyncJS": true,
+    "streamAsyncJS": false,
+    "softsub": true,
+    "type": "movies"
+}
