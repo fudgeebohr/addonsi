@@ -1,4 +1,3 @@
-//Thanks ibro for the TMDB search!
 // v1.1.0 - stream links are now checked before being returned; web pages are never
 // handed to the player as a "stream" any more. Search `!vfdebug` to see where it fails.
 var VF_VERSION = "1.1.0";
@@ -423,6 +422,8 @@ async function ilovefeet(imdbId, isSeries = false, season = null, episode = null
 
     vfTrace("page: HTTP " + (pageResponse.status || "?") + ", " + pageText.length + " chars, token " + (match ? "found" : "NOT found"));
     if (!match) {
+        vfTrace("page text: " + String(pageText).replace(/\s+/g, " ").slice(0, 400));
+        vfTrace("page url: " + baseUrl);
         throw new Error('Could not find data in page (' + pageText.length + ' chars) - vidfast may have changed or blocked the request');
     }
     const rawData = match[1];
