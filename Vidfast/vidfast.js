@@ -9,6 +9,7 @@
 // SETTINGS ------------------------------------------------------------
 var SS_ADDON = "https://hd.plavio.site";   // or your own /c/<token> configured link (then SS_SOURCES is ignored)
 var SS_SOURCES = ["VidFast"];                       // e.g. ["VidFast"] = ask the service for that one source only; [] = its default mix
+var SS_FALLBACK = true;                    // if the chosen source has no links, ask the service's other sources instead
 var SS_MAX_STREAMS = 30;                   // how many links to list
 var SS_SUB_LAYOUT = "list";                // "list" = [{label,url}] (MiruShin) | "string" = one English link (classic Sora)
 // ---------------------------------------------------------------------
@@ -40,9 +41,9 @@ function ssB64Url(str) {
     }
     return out;
 }
-function ssAddonBase() {
+function ssAddonBase(plain) {
     var base = SS_ADDON.replace(/\/$/, "");
-    if (!SS_SOURCES.length || /\/c\//.test(base)) return base;
+    if (plain || !SS_SOURCES.length || /\/c\//.test(base)) return base;
     return base + "/c/" + ssB64Url('{"providers":[' + SS_SOURCES.map(function (n) { return '"' + n + '"'; }).join(",") + ']}');
 }
 function ssItem(x, forced) {
@@ -147,6 +148,13 @@ function ssLabel(row, q) {
 async function ssResolve(kind, id) {
     var data = await ssJson(ssAddonBase() + "/stream/" + kind + "/" + id + ".json");
     var rows = (data && data.streams) || [];
+    var usedFallback = false;
+    if (!rows.length && SS_FALLBACK && SS_SOURCES.length && !/\/c\//.test(SS_ADDON)) {
+        ssTrace("chosen source " + SS_SOURCES.join("+") + " had 0 links, trying the service's default sources");
+        data = await ssJson(ssAddonBase(true) + "/stream/" + kind + "/" + id + ".json");
+        rows = (data && data.streams) || [];
+        usedFallback = true;
+    }
     var seen = {}, out = [];
     rows.forEach(function (row) {
         var link = row && row.url && String(row.url).trim();
@@ -163,7 +171,7 @@ async function ssResolve(kind, id) {
         if (s && s.url && /^https?:/i.test(s.url)) subs.push({ label: String(s.lang || "Subtitle"), url: s.url, headers: {} });
     });
     subs.sort(function (a, b) { return (/^(en|eng)/i.test(b.label) ? 1 : 0) - (/^(en|eng)/i.test(a.label) ? 1 : 0); });
-    return { streams: out.slice(0, SS_MAX_STREAMS), subs: subs, total: rows.length };
+    return { streams: out.slice(0, SS_MAX_STREAMS), subs: subs, total: rows.length, fallback: usedFallback };
 }
 
 async function extractStreamUrl(ID) {
@@ -188,7 +196,7 @@ async function ssDebug(target) {
         var m = target.match(/^(movie|series)\/(tt\d+(?::\d+:\d+)?)/);
         if (!m) throw new Error("use movie/tt1234567 or series/tt1234567:1:1");
         var r = await ssResolve(m[1], m[2]);
-        lines.push("rows from addon: " + r.total + ", usable: " + r.streams.length + ", subtitle tracks: " + r.subs.length);
+        lines.push((r.fallback ? "(fallback to default sources) " : "") + "rows from addon: " + r.total + ", usable: " + r.streams.length + ", subtitle tracks: " + r.subs.length);
         r.streams.slice(0, 8).forEach(function (s) { lines.push("  " + s.title + " | " + s.streamUrl.slice(0, 70)); });
     } catch (e) { lines.push("FAILED: " + (e && e.message || e)); }
     SS_TRACE.forEach(function (t) { lines.push(t); });
