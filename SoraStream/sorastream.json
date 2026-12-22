@@ -1,0 +1,19 @@
+{
+  "sourceName": "SoraStream",
+  "iconUrl": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/assets/sad_banana_cat.ico",
+  "author": {
+    "name": "fudgeebohr",
+    "icon": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/assets/sad_banana_cat.ico"
+  },
+  "version": "1.0.0",
+  "language": "English",
+  "streamType": "HLS",
+  "quality": "1080p",
+  "baseUrl": "https://hd.plavio.site/",
+  "searchBaseUrl": "https://meta.plavio.site/search.json?q=%s",
+  "scriptUrl": "https://raw.githubusercontent.com/fudgeebohr/addonsi/main/SoraStream/sorastream.js",
+  "asyncJS": true,
+  "streamAsyncJS": false,
+  "softsub": true,
+  "type": "movies"
+}
