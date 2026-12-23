@@ -8,7 +8,7 @@
 //
 // SETTINGS ------------------------------------------------------------
 var SS_ADDON = "https://hd.plavio.site";   // or your own /c/<token> configured link (then SS_SOURCES is ignored)
-var SS_SOURCES = ["VidFast"];                       // e.g. ["VidFast"] = ask the service for that one source only; [] = its default mix
+var SS_SOURCES = ["vidsrc"];                       // e.g. ["VidFast"] = ask the service for that one source only; [] = its default mix
 var SS_FALLBACK = true;                    // if the chosen source has no links, ask the service's other sources instead
 var SS_MAX_STREAMS = 30;                   // how many links to list
 var SS_SUB_LAYOUT = "list";                // "list" = [{label,url}] (MiruShin) | "string" = one English link (classic Sora)
